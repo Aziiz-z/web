@@ -1,0 +1,88 @@
+#make sure you in the right path of the project
+
+#First, you need to download the project's libraries from the terminal.
+
+pip install -r requirements.txt
+
+#Secondly, train the program using the command:
+
+py train_model.py
+
+#then, You need to download the .venv environment to successfully run the server
+***it is alaredy there in the folder so you dont have to download agian.***
+python -m venv .\.venv
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+.\.venv\Scripts\Activate.ps1
+
+# then run the server 
+
+py run.py
+
+
+#go to the wepsite and put http://127.0.0.1:5000 
+If you see this code, it means the server is working smoothly.
+
+{
+  "data": {
+    "endpoints": {
+      "admin": [
+        "/admin/users",
+        "/admin/stats",
+        "/admin/models",
+        "/admin/upload-dataset",
+        "/admin/predictions"
+      ],
+      "auth": [
+        "/auth/register",
+        "/auth/login",
+        "/auth/profile"
+      ],
+      "history": [
+        "/history",
+        "/history/<id>"
+      ],
+      "predict": [
+        "/predict"
+      ],
+      "report": [
+        "/report/<id>",
+        "/report/<id>/download"
+      ]
+    },
+    "service": "car-pricing-api",
+    "status": "running",
+    "version": "2.0.0"
+  },
+  "error": null,
+  "success": true
+}
+
+
+#Then we will start testing the API, 
+and you need to download it from Visual Studio's extension (Thunder Client).
+
+#After downloading it, press New Request
+
+for test predict :POST http://127.0.0.1:5000/predict
+then go to the body and paste this information of a car :
+
+{
+  "Make": "Toyota",
+  "Type": "Camry",
+  "Year": 2020,
+  "Origin": "Saudi",
+  "Color": "White",
+  "Options": "Full",
+  "Engine_Size": 2.5,
+  "Fuel_Type": "Gas",
+  "Gear_Type": "Automatic",
+  "Mileage": 60000,
+  "Region": "Riyadh"
+}
+
+
+#after the the predict we will test the history of it  by : GET http://127.0.0.1:5000/history
+
+#then we will test delete of predict by : DELETE http://127.0.0.1:5000/history/1
+
+#Note: Each prediction has its own unique identifier in the history.

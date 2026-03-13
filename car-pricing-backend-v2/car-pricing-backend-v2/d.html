@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AutoValue AI | Pro Valuation</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@300" rel="stylesheet"/>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .shimmer { background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%); background-size: 200% 100%; animation: shimmer 1.5s infinite; }
+        @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    </style>
+</head>
+<body class="bg-slate-50">
+
+<div class="flex flex-col md:flex-row min-h-screen">
+    <aside class="w-full md:w-64 bg-[#1a2b3d] text-white p-6 space-y-8 shadow-xl">
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-blue-400">auto_awesome</span>
+            <h1 class="font-bold text-xl tracking-tight">AutoValue AI</h1>
+        </div>
+        <nav class="space-y-3">
+            <button onclick="switchTab('valuation')" id="nav-val" class="w-full flex items-center gap-3 p-3 rounded-xl bg-blue-600 font-semibold transition-all">
+                <span class="material-symbols-outlined text-sm">analytics</span> Valuation
+            </button>
+            <button onclick="switchTab('history')" id="nav-hist" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 text-slate-400 transition-all">
+                <span class="material-symbols-outlined text-sm">history</span> History
+            </button>
+        </nav>
+    </aside>
+
+    <main class="flex-1 p-6 md:p-12 overflow-y-auto">
+        <section id="tab-valuation" class="max-w-4xl mx-auto space-y-8 animate-in fade-in duration-500">
+            <div class="bg-white p-8 rounded-[2rem] shadow-sm border border-slate-200 grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div class="space-y-6">
+                    <h2 class="text-2xl font-black text-slate-800">Car Details</h2>
+                    <form id="carForm" class="space-y-4">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold uppercase text-slate-400">Make</label>
+                                <select name="Make" class="w-full border-slate-200 rounded-xl text-sm focus:ring-blue-500">
+                                    <option value="Toyota">Toyota</option>
+                                    <option value="Hyundai">Hyundai</option>
+                                    <option value="Lexus">Lexus</option>
+                                </select>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-bold uppercase text-slate-400">Year</label>
+                                <input type="number" name="Year" value="2020" min="2005" max="2027" class="w-full border-slate-200 rounded-xl text-sm">
+                            </div>
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[10px] font-bold uppercase text-slate-400">Mileage (KM)</label>
+                            <input type="number" name="Mileage" placeholder="e.g. 60000" required class="w-full border-slate-200 rounded-xl text-sm">
+                        </div>
+                        <input type="hidden" name="Type" value="Camry">
+                        <input type="hidden" name="Origin" value="Saudi">
+                        <input type="hidden" name="Color" value="White">
+                        <input type="hidden" name="Options" value="Full">
+                        <input type="hidden" name="Engine_Size" value="2.5">
+                        <input type="hidden" name="Fuel_Type" value="Gas">
+                        <input type="hidden" name="Gear_Type" value="Automatic">
+                        <input type="hidden" name="Region" value="Riyadh">
+
+                        <button type="submit" id="submitBtn" class="w-full bg-[#1a2b3d] text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+                            <span class="material-symbols-outlined">calculate</span> Calculate Price
+                        </button>
+                    </form>
+                </div>
+
+                <div id="resultBox" class="bg-slate-50 rounded-[1.5rem] p-8 flex flex-col items-center justify-center text-center border-2 border-dashed border-slate-200">
+                    <div id="idleState">
+                        <span class="material-symbols-outlined text-6xl text-slate-200">database</span>
+                        <p class="text-slate-400 mt-4 text-sm">Enter data to start AI valuation</p>
+                    </div>
+                    <div id="loadingState" class="hidden">
+                        <div class="w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+                        <p class="mt-4 font-bold text-slate-600">Analyzing Market...</p>
+                    </div>
+                    <div id="successState" class="hidden w-full space-y-4">
+                        <p class="text-[10px] font-black uppercase tracking-[0.2em] text-blue-600">Estimated Value</p>
+                        <h3 id="priceOutput" class="text-5xl font-black text-slate-900">--</h3>
+                        <div class="flex gap-2 justify-center">
+                            <span id="segmentOutput" class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-[10px] font-bold">Mid-Range</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-history" class="hidden max-w-5xl mx-auto space-y-6">
+            <h2 class="text-3xl font-black text-slate-800">Valuation History</h2>
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <table class="w-full text-left">
+                    <thead class="bg-slate-50 border-b border-slate-200 text-[10px] font-bold uppercase text-slate-400">
+                        <tr>
+                            <th class="p-5">Vehicle</th>
+                            <th class="p-5">Price</th>
+                            <th class="p-5">Date</th>
+                            <th class="p-5">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyList" class="divide-y divide-slate-100 text-sm">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+const API = "http://127.0.0.1:5000";
+
+// --- Tab Logic ---
+function switchTab(target) {
+    document.getElementById('tab-valuation').classList.toggle('hidden', target !== 'valuation');
+    document.getElementById('tab-history').classList.toggle('hidden', target !== 'history');
+    document.getElementById('nav-val').className = target === 'valuation' ? 'w-full flex items-center gap-3 p-3 rounded-xl bg-blue-600 font-semibold transition-all' : 'w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 text-slate-400 transition-all';
+    document.getElementById('nav-hist').className = target === 'history' ? 'w-full flex items-center gap-3 p-3 rounded-xl bg-blue-600 font-semibold transition-all' : 'w-full flex items-center gap-3 p-3 rounded-xl hover:bg-slate-800 text-slate-400 transition-all';
+    if(target === 'history') loadHistory();
+}
+
+// --- Predict Logic ---
+document.getElementById('carForm').onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const formData = new FormData(e.target);
+    const data = Object.fromEntries(formData);
+    
+    // Type conversion as per model requirement
+    data.Year = parseInt(data.Year);
+    data.Mileage = parseInt(data.Mileage);
+    data.Engine_Size = parseFloat(data.Engine_Size);
+
+    // Loading State
+    btn.disabled = true;
+    document.getElementById('idleState').classList.add('hidden');
+    document.getElementById('successState').classList.add('hidden');
+    document.getElementById('loadingState').classList.remove('hidden');
+
+    try {
+        const res = await fetch(`${API}/predict`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(data)
+        });
+        const result = await res.json();
+
+        if(result.success) {
+            document.getElementById('loadingState').classList.add('hidden');
+            document.getElementById('successState').classList.remove('hidden');
+            document.getElementById('priceOutput').innerText = result.data.predicted_price.toLocaleString() + " SAR";
+            document.getElementById('segmentOutput').innerText = result.data.segment;
+        } else {
+            alert("API Error: " + result.error.message);
+            resetStates();
+        }
+    } catch(err) {
+        alert("Server Offline! Please run 'py run.py'");
+        resetStates();
+    } finally {
+        btn.disabled = false;
+    }
+};
+
+// --- History & Delete Logic ---
+async function loadHistory() {
+    const list = document.getElementById('historyList');
+    list.innerHTML = '<tr><td colspan="4" class="p-10 text-center animate-pulse">Fetching history...</td></tr>';
+    const res = await fetch(`${API}/history`);
+    const result = await res.json();
+    
+    if(result.success) {
+        list.innerHTML = result.data.records.map(rec => `
+            <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-5 font-bold">${rec.input.Make} ${rec.input.Year}</td>
+                <td class="p-5 text-blue-600 font-black">${rec.output.predicted_price.toLocaleString()} SAR</td>
+                <td class="p-5 text-slate-400 text-xs">${new Date(rec.created_at).toLocaleDateString()}</td>
+                <td class="p-5">
+                    <button onclick="deletePrediction(${rec.id})" class="text-red-400 hover:text-red-600 transition-colors">
+                        <span class="material-symbols-outlined text-sm">delete</span>
+                    </button>
+                </td>
+            </tr>
+        `).join('') || '<tr><td colspan="4" class="p-10 text-center text-slate-400">No history found</td></tr>';
+    }
+}
+
+async function deletePrediction(id) {
+    if(!confirm("Delete this record?")) return;
+    await fetch(`${API}/history/${id}`, { method: 'DELETE' });
+    loadHistory();
+}
+
+function resetStates() {
+    document.getElementById('loadingState').classList.add('hidden');
+    document.getElementById('idleState').classList.remove('hidden');
+}
+</script>
+</body>
+</html>

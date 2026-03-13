@@ -1,0 +1,63 @@
+[2026-03-08 22:38:19,622] INFO in logger: Logger initialized
+[2026-03-08 22:42:00,793] INFO in logger: Logger initialized
+[2026-03-08 22:42:02,421] INFO in __init__: Default admin user created (username: admin)
+[2026-03-08 22:42:02,438] INFO in __init__: Model info seeded: LightGBM (tuned) — trained on log(price) v1.0.0
+[2026-03-08 22:42:02,793] INFO in logger: Logger initialized
+[2026-03-08 22:42:52,319] INFO in logger: Logger initialized
+[2026-03-08 22:42:54,052] INFO in logger: Logger initialized
+[2026-03-08 22:49:10,230] INFO in logger: Logger initialized
+[2026-03-08 22:49:11,971] INFO in logger: Logger initialized
+[2026-03-08 22:51:09,716] INFO in auth: POST /auth/register – new user: saad
+[2026-03-08 23:12:03,035] INFO in logger: Logger initialized
+[2026-03-08 23:12:04,801] INFO in logger: Logger initialized
+[2026-03-08 23:12:23,282] INFO in auth: POST /auth/login – success: saad
+[2026-03-08 23:17:47,569] INFO in predict_service: Model loaded: LightGBM (tuned) — trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-08 23:17:47,569] WARNING in predict: POST /predict – empty or invalid JSON body
+[2026-03-08 23:18:52,129] INFO in predict_service: Model loaded: LightGBM (tuned) — trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-08 23:18:52,130] WARNING in predict: POST /predict – validation failed: Origin: Field required; Color: Field required; Fuel_Type: Field required; Gear_Type: Field required; Region: Field required
+[2026-03-08 23:20:08,095] INFO in predict_service: Model loaded: LightGBM (tuned) — trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-08 23:20:09,458] INFO in predict: POST /predict – Toyota Camry 2020 → 102252.13 SAR (1.8564s) [user=saad]
+[2026-03-08 23:21:18,028] INFO in history: GET /history – returned 1/1 records [guest]
+[2026-03-08 23:21:43,097] INFO in history: GET /history – returned 1/1 records [user=saad]
+[2026-03-08 23:22:38,694] INFO in report: GET /report/1/download – CSV downloaded
+[2026-03-09 06:09:02,094] INFO in logger: Logger initialized
+[2026-03-09 06:17:04,917] INFO in logger: Logger initialized
+[2026-03-09 06:17:12,923] INFO in logger: Logger initialized
+[2026-03-09 06:17:46,049] INFO in logger: Logger initialized
+[2026-03-09 06:20:37,739] INFO in logger: Logger initialized
+[2026-03-09 06:21:45,278] INFO in logger: Logger initialized
+[2026-03-09 06:21:47,202] INFO in logger: Logger initialized
+[2026-03-09 06:24:50,047] INFO in logger: Logger initialized
+[2026-03-09 06:24:51,993] INFO in logger: Logger initialized
+[2026-03-09 06:25:36,903] INFO in logger: Logger initialized
+[2026-03-09 06:25:38,823] INFO in logger: Logger initialized
+[2026-03-09 06:27:07,572] INFO in auth: POST /auth/register – new user: Abdulsalam
+[2026-03-09 06:29:33,978] INFO in auth: POST /auth/login – success: Abdulsalam
+[2026-03-09 06:37:51,669] INFO in predict_service: Model loaded: LightGBM (tuned) — trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-09 06:37:53,198] INFO in predict: POST /predict – Kia Sprtage 2019 → 57514.56 SAR (2.1835s) [user=saad]
+[2026-03-09 06:39:27,821] INFO in history: GET /history – returned 2/2 records [user=saad]
+[2026-03-09 06:41:47,762] INFO in report: GET /report/1/download – CSV downloaded
+[2026-03-09 06:42:09,381] INFO in report: GET /report/1/download – CSV downloaded
+[2026-03-09 06:42:17,129] INFO in report: GET /report/2/download – CSV downloaded
+[2026-03-09 06:43:20,038] INFO in auth: POST /auth/login – success: admin
+[2026-03-09 06:44:56,949] INFO in auth: POST /auth/login – success: admin
+[2026-03-09 06:48:11,990] INFO in admin: GET /admin/stats – system stats retrieved
+[2026-03-09 06:50:44,486] INFO in admin: GET /admin/users – 3/3 users
+[2026-03-09 06:52:22,930] INFO in admin: GET /admin/predictions – 2/2 records
+[2026-03-09 07:21:58,404] INFO in logger: Logger initialized
+[2026-03-09 07:21:58,404] INFO in logger: Logger initialized
+[2026-03-13 03:17:34,024] INFO in logger: Logger initialized
+[2026-03-13 03:17:51,800] INFO in logger: Logger initialized
+[2026-03-13 03:18:13,366] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-13 03:18:25,690] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-13 03:18:30,483] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-13 03:18:33,844] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-13 03:18:36,019] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-13 03:18:38,523] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-13 03:18:40,402] INFO in history: GET /history � returned 8/8 records [guest]
+[2026-03-13 03:19:58,237] INFO in history: GET /history � returned 8/8 records [guest]
+[2026-03-13 03:20:00,678] INFO in history: GET /history � returned 8/8 records [guest]
+[2026-03-13 03:20:02,548] INFO in history: GET /history � returned 8/8 records [guest]
+[2026-03-13 03:20:04,156] INFO in history: GET /history � returned 8/8 records [guest]
+[2026-03-13 03:20:10,825] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready
+[2026-03-13 03:20:13,430] INFO in predict_service: Model loaded: LightGBM (tuned) � trained on log(price) | R2=0.8652 | SHAP explainer ready

@@ -1,0 +1,56 @@
+{
+  "model": "LightGBM (tuned) \u2014 trained on log(price)",
+  "MAE": 12173.91,
+  "RMSE": 24414.88,
+  "R2": 0.8652,
+  "MAPE": 15.29,
+  "CV_R2": 0.8926,
+  "dataset_file": "UsedCarsSA_Clean_EN.csv",
+  "training_date": "2026-03-09 06:23:03",
+  "dataset_rows": 5128,
+  "rows": 5128,
+  "features": [
+    "Make",
+    "Type",
+    "Origin",
+    "Color",
+    "Options",
+    "Fuel_Type",
+    "Gear_Type",
+    "Region",
+    "Year",
+    "Engine_Size",
+    "Mileage",
+    "Car_Age",
+    "Mileage_Per_Year",
+    "Make_Freq"
+  ],
+  "best_params": {
+    "subsample": 0.8,
+    "reg_lambda": 0.5,
+    "reg_alpha": 0.5,
+    "num_leaves": 31,
+    "n_estimators": 1000,
+    "min_child_samples": 20,
+    "max_depth": 8,
+    "learning_rate": 0.05,
+    "colsample_bytree": 0.7
+  },
+  "comparison": {
+    "LightGBM": {
+      "R2": 0.8652,
+      "MAE": 12173.91,
+      "MAPE": 15.29
+    },
+    "RandomForest": {
+      "R2": 0.8051,
+      "MAE": 15125.52,
+      "MAPE": 18.35
+    },
+    "CatBoost": {
+      "R2": 0.8559,
+      "MAE": 12766.7,
+      "MAPE": 15.35
+    }
+  }
+}
